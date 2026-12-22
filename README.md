@@ -1,5 +1,25 @@
 # Backtest engine
 
+## Setting up another PC
+
+The prices are not on GitHub. Everything else is, and it works from any folder.
+
+1. Install Git, Node.js 22 or newer, and Rust from https://rustup.rs. When Rust asks, also install the Visual Studio C++
+   build tools.
+2. In PowerShell:
+
+       git clone https://github.com/Ari2000-dotcom/alphahedgebackteester.git
+       cd alphahedgebackteester
+       rustup target add wasm32-unknown-unknown
+       powershell -ExecutionPolicy Bypass -File build.ps1
+
+3. Copy prices into `vps\data`, for example by USB drive: any of the `.days` files from `vps\data` on the first PC. One file
+   is one index and year, so `NIFTY_2024.days` alone is enough to begin.
+4. Run `target\release\bt-server.exe` and open http://127.0.0.1:8787.
+
+The commands `bt run`, `bt sweep` and `bt verify` read the original MarketDB instead. Set `BT_DATA` to its folder if it is not
+at `G:\MarketDB\MarketDB`. `bt verify` also needs `nautilus\.venv` with `nautilus/requirements.txt`.
+
 Rust engine for intraday options backtests on MarketDB. MarketDB is only ever read.
 
 ## Step 1 (done): data loader and packed cache

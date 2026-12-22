@@ -98,7 +98,7 @@ impl Store {
             }
         }
         paths.sort();
-        ensure!(!paths.is_empty(), "no prices in {}; make them with `bt pack`", dir.display());
+        ensure!(!paths.is_empty(), "no prices (.days files) in {}; copy them there, or make them with `bt pack`", dir.display());
         for path in paths {
             let (file, table, hash) = read_table(&path).with_context(|| format!("cannot use {}", path.display()))?;
             all.update(&hash);

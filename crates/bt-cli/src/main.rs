@@ -39,7 +39,7 @@ fn main() -> Result<()> {
         Some(dir) => PathBuf::from(dir),
         None => PathBuf::from(std::env::var_os("LOCALAPPDATA").context("set BT_CACHE to a folder")?).join(r"BacktestEngine\cache"),
     });
-    let calendar = || Calendar::open(&folder("BT_CALENDAR", r"G:\BacktestEngine\calendar"));
+    let calendar = || Calendar::open(&folder("BT_CALENDAR", concat!(env!("CARGO_MANIFEST_DIR"), r"\..\..\calendar")));
     let index_with = |calendar: &Calendar| -> Result<Catalog> {
         let t = Instant::now();
         let c = Catalog::open(&folder("BT_DATA", r"G:\MarketDB\MarketDB"), calendar)?;
@@ -83,7 +83,7 @@ fn pack(c: &Catalog, out: &Path) -> Result<()> {
         total += bytes;
         println!("{index} {year}: {new} of {days} days packed, {:.0} MB, {:.0} s", bytes as f64 / 1e6, t.elapsed().as_secs_f64());
     }
-    let calendar = folder("BT_CALENDAR", r"G:\BacktestEngine\calendar");
+    let calendar = folder("BT_CALENDAR", concat!(env!("CARGO_MANIFEST_DIR"), r"\..\..\calendar"));
     for name in ["trading_days.csv", "expiries.csv"] {
         std::fs::copy(calendar.join(name), out.join(name))?;
     }
@@ -304,7 +304,7 @@ fn sweep(c: &Catalog, cache: &Cache, calendar: &Calendar, file: &str, out: &str)
 
 /// Hands over to nautilus/verify.py, which runs in its own Python environment.
 fn verify(settings: &str, more: &[&str]) -> Result<()> {
-    let dir = folder("BT_NAUTILUS", r"G:\BacktestEngine\nautilus");
+    let dir = folder("BT_NAUTILUS", concat!(env!("CARGO_MANIFEST_DIR"), r"\..\..\nautilus"));
     let python = dir.join(r".venv\Scripts\python.exe");
     anyhow::ensure!(python.exists(), "NautilusTrader is not installed; see README.md");
     let status = std::process::Command::new(python)

@@ -70,7 +70,7 @@ fn main() -> Result<()> {
     let exe = std::env::current_exe()?;
     let beside = exe.parent().context("no folder")?;
     let installed = beside.join("data").is_dir();
-    let root = if installed { beside.to_path_buf() } else { PathBuf::from(r"G:\BacktestEngine\vps") };
+    let root = if installed { beside.to_path_buf() } else { PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), r"\..\..\vps")) };
     let home = if installed { root.join("server") } else { folder("LOCALAPPDATA", "").join(r"BacktestEngine\server") };
     let home = folder("BT_HOME", home);
     std::fs::create_dir_all(&home)?;

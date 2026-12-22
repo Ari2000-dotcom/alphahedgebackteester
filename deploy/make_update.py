@@ -5,7 +5,7 @@ Unpack the original pack first and this update after it; setup-marketdb.ps1 does
 """
 import glob, hashlib, os, sys, tarfile
 
-root, pack, out = sys.argv[1:] if len(sys.argv) > 1 else ('G:/MarketDB/MarketDB', 'G:/MarketDB/_vps_pack', 'G:/BacktestEngine/deploy/marketdb')
+root, pack, out = sys.argv[1:] if len(sys.argv) > 1 else ('G:/MarketDB/MarketDB', 'G:/MarketDB/_vps_pack', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'marketdb'))
 packed = {}
 for p in sorted(glob.glob(pack + '/*.tar')):
     with tarfile.open(p) as t:
