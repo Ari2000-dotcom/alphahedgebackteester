@@ -167,7 +167,9 @@ Each browser gets a random secret in a cookie, only so that it sees its own back
 request, and a day is only sent for a test that is running and includes it. If a page is closed, its test waits again after
 15 s and goes on when that browser opens the website again.
 
-**Limits:** one test running and 5 waiting per browser; 10 GB of prices (`BT_DAILY_GB`) and 500 tests a day per internet
+All tests of a visitor run side by side and share the prices in memory.
+
+**Limits:** 100 tests at the same time per browser; 10 GB of prices (`BT_DAILY_GB`) and 5,000 tests a day per internet
 address; the newest 100 tests per browser, and 20,000 tests or 50 million rows (about 6 GB) of everybody together.
 
 This is not copy protection: prices reach the visitor's PC, so a skilled visitor can keep what is open. Open only what may
