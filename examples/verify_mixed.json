@@ -1,0 +1,146 @@
+{
+  "name": "Mixed BANKNIFTY legs (verify only)",
+  "index": "BANKNIFTY",
+  "from": "2019-01-01",
+  "to": "2026-12-31",
+  "entry": "10:05",
+  "exit": "14:50:30",
+  "legs": [
+    {
+      "action": "sell",
+      "type": "CE",
+      "strike": {
+        "otm": 1
+      },
+      "lots": 2,
+      "stop": {
+        "percent": 25
+      },
+      "reentry": {
+        "times": 3,
+        "after": [
+          "stop"
+        ],
+        "strike": "same",
+        "wait": 30
+      }
+    },
+    {
+      "action": "sell",
+      "type": "PE",
+      "strike": {
+        "otm": -1
+      },
+      "lots": 2,
+      "stop": {
+        "points": 60
+      },
+      "target": {
+        "points": 45
+      },
+      "trail": {
+        "every": {
+          "percent": 4
+        },
+        "step": {
+          "percent": 3
+        }
+      },
+      "reentry": {
+        "times": 2
+      }
+    },
+    {
+      "action": "buy",
+      "type": "CE",
+      "strike": {
+        "otm": 3
+      },
+      "expiry": "next",
+      "stop": {
+        "percent": 30
+      },
+      "target": {
+        "percent": 35
+      }
+    },
+    {
+      "action": "buy",
+      "type": "PE",
+      "strike": {
+        "otm": 4
+      },
+      "expiry": "monthly",
+      "target": {
+        "percent": 20
+      },
+      "trail": {
+        "every": {
+          "points": 5
+        },
+        "step": {
+          "points": 4
+        }
+      },
+      "stop": {
+        "points": 25
+      }
+    }
+  ],
+  "overall": {
+    "stop": {
+      "rupees": 4000
+    },
+    "target": {
+      "rupees": 9000
+    }
+  },
+  "fill": {
+    "later": {
+      "delay": 3,
+      "slippage": {
+        "percent": 0.5
+      }
+    }
+  },
+  "lot_size": [
+    {
+      "from": "2018-01-01",
+      "value": 20
+    },
+    {
+      "from": "2020-05-01",
+      "value": 25
+    },
+    {
+      "from": "2023-07-01",
+      "value": 15
+    },
+    {
+      "from": "2025-01-01",
+      "value": 30
+    }
+  ],
+  "charges": [
+    {
+      "from": "2018-01-01",
+      "value": {
+        "brokerage_per_order": 20,
+        "stt_sell_percent": 0.05,
+        "gst_percent": 18
+      }
+    },
+    {
+      "from": "2024-10-01",
+      "value": {
+        "brokerage_per_order": 20,
+        "brokerage_percent": 0.03,
+        "stt_sell_percent": 0.1,
+        "exchange_percent": 0.035,
+        "stamp_buy_percent": 0.003,
+        "gst_percent": 18
+      }
+    }
+  ],
+  "missing_leg": "trade_others"
+}

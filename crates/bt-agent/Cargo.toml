@@ -1,0 +1,16 @@
+[package]
+name = "bt-agent"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+bt-data = { path = "../bt-data" }
+bt-strategy = { path = "../bt-strategy" }
+chrono.workspace = true
+mimalloc.workspace = true
+rayon.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+ureq = { version = "3", default-features = false, features = ["rustls", "json"] }

@@ -1,0 +1,10 @@
+target/
+cache/
+out/
+.venv/
+web/node_modules/
+web/dist/
+deploy/marketdb/
+vps
+web/src/engine.wasm
+__pycache__/

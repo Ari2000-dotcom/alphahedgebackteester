@@ -1,0 +1,72 @@
+{
+  "name": "Check against tools/check_rules.py",
+  "index": "NIFTY",
+  "from": "2026-01-01",
+  "to": "2026-09-30",
+  "entry": "09:30",
+  "exit": "15:15",
+  "legs": [
+    {
+      "action": "sell",
+      "type": "CE",
+      "strike": {
+        "premium": 100
+      },
+      "stop": {
+        "percent": 50
+      },
+      "trail": {
+        "every": {
+          "points": 10
+        },
+        "step": {
+          "points": 5
+        }
+      }
+    },
+    {
+      "action": "sell",
+      "type": "PE",
+      "strike": {
+        "premium": 100
+      },
+      "stop": {
+        "percent": 50
+      },
+      "trail": {
+        "every": {
+          "points": 10
+        },
+        "step": {
+          "points": 5
+        }
+      },
+      "lots": 2
+    }
+  ],
+  "overall": {
+    "stop": {
+      "points": 60
+    },
+    "target": {
+      "points": 90
+    },
+    "lock": {
+      "at": {
+        "points": 40
+      },
+      "keep": {
+        "points": 15
+      },
+      "trail": {
+        "every": {
+          "points": 10
+        },
+        "step": {
+          "points": 10
+        }
+      }
+    }
+  },
+  "fill": "trigger"
+}

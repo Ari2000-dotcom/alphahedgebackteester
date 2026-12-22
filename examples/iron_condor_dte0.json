@@ -1,0 +1,79 @@
+{
+  "name": "Iron condor on expiry day (sample charges)",
+  "index": "NIFTY",
+  "from": "2023-01-01",
+  "to": "2026-12-31",
+  "dte": [
+    0
+  ],
+  "entry": "09:20",
+  "exit": "15:15",
+  "legs": [
+    {
+      "action": "sell",
+      "type": "CE",
+      "strike": {
+        "otm": 2
+      }
+    },
+    {
+      "action": "sell",
+      "type": "PE",
+      "strike": {
+        "otm": 2
+      }
+    },
+    {
+      "action": "buy",
+      "type": "CE",
+      "strike": {
+        "otm": 8
+      }
+    },
+    {
+      "action": "buy",
+      "type": "PE",
+      "strike": {
+        "otm": 8
+      }
+    }
+  ],
+  "overall": {
+    "stop": {
+      "points": 40
+    },
+    "lock": {
+      "at": {
+        "points": 30
+      },
+      "keep": {
+        "points": 10
+      },
+      "trail": {
+        "every": {
+          "points": 10
+        },
+        "step": {
+          "points": 5
+        }
+      }
+    }
+  },
+  "fill": {
+    "later": {
+      "delay": 1,
+      "slippage": {
+        "points": 0.5
+      }
+    }
+  },
+  "lot_size": 75,
+  "charges": {
+    "brokerage_per_order": 20,
+    "stt_sell_percent": 0.1,
+    "exchange_percent": 0.035,
+    "sebi_percent": 0.0001,
+    "stamp_buy_percent": 0.003,
+    "gst_percent": 18
+  }
+}

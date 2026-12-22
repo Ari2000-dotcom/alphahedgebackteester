@@ -1,0 +1,7 @@
+# Windows runtime built in, so a user's PC needs nothing extra.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+
+# Every browser since 2023 has these.
+[target.wasm32-unknown-unknown]
+rustflags = ["-C", "target-feature=+simd128,+bulk-memory"]

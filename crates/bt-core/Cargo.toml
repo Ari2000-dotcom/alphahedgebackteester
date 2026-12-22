@@ -1,0 +1,12 @@
+[package]
+name = "bt-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+bt-data = { path = "../bt-data", default-features = false }
+libm.workspace = true
+
+[dev-dependencies]
+chrono.workspace = true

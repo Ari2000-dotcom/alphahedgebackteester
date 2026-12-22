@@ -1,0 +1,67 @@
+{
+  "name": "Delta 0.25 strangle, DTE 1 and 2 (sample charges)",
+  "index": "NIFTY",
+  "from": "2023-01-01",
+  "to": "2026-12-31",
+  "dte": [
+    1,
+    2
+  ],
+  "entry": "09:30",
+  "exit": "15:15",
+  "legs": [
+    {
+      "action": "sell",
+      "type": "CE",
+      "strike": {
+        "delta": 0.25
+      },
+      "stop": {
+        "percent": 50
+      },
+      "trail": {
+        "every": {
+          "percent": 10
+        },
+        "step": {
+          "percent": 5
+        }
+      }
+    },
+    {
+      "action": "sell",
+      "type": "PE",
+      "strike": {
+        "delta": 0.25
+      },
+      "stop": {
+        "percent": 50
+      },
+      "trail": {
+        "every": {
+          "percent": 10
+        },
+        "step": {
+          "percent": 5
+        }
+      }
+    }
+  ],
+  "fill": {
+    "later": {
+      "delay": 1,
+      "slippage": {
+        "points": 0.5
+      }
+    }
+  },
+  "lot_size": 75,
+  "charges": {
+    "brokerage_per_order": 20,
+    "stt_sell_percent": 0.1,
+    "exchange_percent": 0.035,
+    "sebi_percent": 0.0001,
+    "stamp_buy_percent": 0.003,
+    "gst_percent": 18
+  }
+}

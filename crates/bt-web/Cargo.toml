@@ -1,0 +1,15 @@
+[package]
+name = "bt-web"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+anyhow.workspace = true
+bt-data = { path = "../bt-data", default-features = false }
+bt-strategy = { path = "../bt-strategy" }
+chrono.workspace = true
+serde_json.workspace = true

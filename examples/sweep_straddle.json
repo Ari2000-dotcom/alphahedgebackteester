@@ -1,0 +1,9 @@
+{
+  "base": "straddle_later.json",
+  "vary": [
+    {"name": "slippage", "set": ["fill.later.slippage.points"], "values": [0.5]},
+    {"name": "entry", "set": ["entry"], "range": {"from": "09:20", "to": "10:20", "step": "00:15"}},
+    {"name": "stop", "set": ["legs.*.stop.percent"], "range": {"from": 20, "to": 110, "step": 10}},
+    {"name": "target", "set": ["legs.*.target.percent"], "range": {"from": 30, "to": 75, "step": 5}}
+  ]
+}

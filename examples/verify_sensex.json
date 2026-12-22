@@ -1,0 +1,62 @@
+{
+  "name": "SENSEX by premium, days without index prices (verify only)",
+  "index": "SENSEX",
+  "from": "2026-10-20",
+  "to": "2026-12-10",
+  "entry": "09:20",
+  "exit": "15:20",
+  "legs": [
+    {
+      "action": "sell",
+      "type": "CE",
+      "strike": {
+        "premium_at_least": 150
+      },
+      "stop": {
+        "percent": 40
+      },
+      "reentry": {
+        "times": 2
+      }
+    },
+    {
+      "action": "sell",
+      "type": "PE",
+      "strike": {
+        "premium_at_most": 150
+      },
+      "stop": {
+        "percent": 40
+      },
+      "reentry": {
+        "times": 2
+      }
+    },
+    {
+      "action": "buy",
+      "type": "PE",
+      "strike": {
+        "otm": 10
+      }
+    }
+  ],
+  "overall": {
+    "lock": {
+      "at": {
+        "points": 50
+      },
+      "keep": {
+        "points": 20
+      }
+    }
+  },
+  "fill": {
+    "later": {
+      "delay": 1,
+      "slippage": {
+        "points": 0.25
+      }
+    }
+  },
+  "lot_size": 20
+}

@@ -1,0 +1,27 @@
+[package]
+name = "bt-data"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[features]
+default = ["local"]
+# Reading MarketDB, the cache and the store. Without it the crate also works in a browser.
+local = ["dep:arrow-array", "dep:memmap2", "dep:parquet", "dep:rayon", "dep:zstd"]
+
+[dependencies]
+anyhow.workspace = true
+arrow-array = { workspace = true, optional = true }
+blake3.workspace = true
+bytemuck.workspace = true
+chrono.workspace = true
+memmap2 = { workspace = true, optional = true }
+parquet = { workspace = true, optional = true }
+rayon = { workspace = true, optional = true }
+zstd = { workspace = true, optional = true }
+
+# Used in place of zstd without the feature `local`.
+ruzstd = { version = "0.8", default-features = false, features = ["std"] }
+
+[dev-dependencies]
+arrow-schema = "60"

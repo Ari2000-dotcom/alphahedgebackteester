@@ -1,0 +1,40 @@
+{
+  "name": "Short straddle, same rules as straddle_backtest.py",
+  "index": "NIFTY",
+  "from": "2018-01-01",
+  "to": "2026-12-31",
+  "entry": "09:30",
+  "exit": "15:15",
+  "legs": [
+    {
+      "action": "sell",
+      "type": "CE",
+      "strike": "atm",
+      "stop": {
+        "percent": 100
+      },
+      "target": {
+        "percent": 50
+      },
+      "reentry": {
+        "times": 5
+      }
+    },
+    {
+      "action": "sell",
+      "type": "PE",
+      "strike": "atm",
+      "stop": {
+        "percent": 100
+      },
+      "target": {
+        "percent": 50
+      },
+      "reentry": {
+        "times": 5
+      }
+    }
+  ],
+  "fill": "trigger",
+  "missing_index": "skip_day"
+}
